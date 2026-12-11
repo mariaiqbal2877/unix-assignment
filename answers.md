@@ -94,13 +94,7 @@ tr ' ' '\n' < a1_materials/tokenized/tokenized.txt | sort | uniq -c | sed -E 's/
  78 in   the
  78 alice   ,
  ```
-## Question 10
- ```bash
- tr ' ' '\n' < a1_materials/tokenized/tokenized.txt > one_token_per_line
-tail -n+2 one_token_per_line > tok2
-tail -n+3 one_token_per_line > tok3
-paste one_token_per_line tok2 tok3 | sort | uniq -c | sort -nr
-```
+
 ## Question 11
 
 ```bash
@@ -115,6 +109,8 @@ paste one_token_per_line tok2 tok3 | sort | uniq -c | sort -nr
 egrep -v '[^a-zA-Z[:space:][:digit:]]'
 ```
 ## Question 13
+
+```text
 53 the   mock   turtle
 30 the   march   hare
 29 said   the   king
@@ -125,6 +121,7 @@ egrep -v '[^a-zA-Z[:space:][:digit:]]'
 18 said   the   caterpillar
 17 she   went   on
 17 she   said   to
+```
 
 ## Question 14
 
