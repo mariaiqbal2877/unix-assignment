@@ -70,3 +70,64 @@ sed -E 's/^ +//'
 ```bash
 tr ' ' '\n' < a1_materials/tokenized/tokenized.txt | sort | uniq -c | sed -E 's/^ +//' | cut -d' ' -f1 | sort | uniq -c | sort -nr
 ```
+## Question 10
+
+```text
+460 ,   and
+427 .   ‘
+397 ,   ’
+330 ’   said
+282 !   ’
+241 ’   ‘
+207 said   the
+199 ,   ‘
+188 .   ’
+169 ‘   i
+157 ?   ’
+129 of   the
+115 said   alice
+108 ’   the
+ 97 in   a
+ 83 ,   i
+ 82 and   the
+ 79 it   was
+ 78 in   the
+ 78 alice   ,
+ ```
+## Question 10
+ ```bash
+ tr ' ' '\n' < a1_materials/tokenized/tokenized.txt > one_token_per_line
+tail -n+2 one_token_per_line > tok2
+tail -n+3 one_token_per_line > tok3
+paste one_token_per_line tok2 tok3 | sort | uniq -c | sort -nr
+```
+## Question 11
+
+```bash
+tr ' ' '\n' < a1_materials/tokenized/tokenized.txt > one_token_per_line
+tail -n+2 one_token_per_line > tok2
+tail -n+3 one_token_per_line > tok3
+paste one_token_per_line tok2 tok3 | sort | uniq -c | sort -nr
+
+```
+## Question 12
+```bash
+egrep -v '[^a-zA-Z[:space:][:digit:]]'
+```
+## Question 13
+53 the   mock   turtle
+30 the   march   hare
+29 said   the   king
+21 the   white   rabbit
+20 said   the   hatter
+19 said   to   herself
+19 said   the   mock
+18 said   the   caterpillar
+17 she   went   on
+17 she   said   to
+
+## Question 14
+
+```bash
+sed -E "s/[[:alpha:]]+(-[[:alpha:]]+)*|[[:digit:]]+|[[:punct:]‘’]/ & /g" a1_materials/chapters/chapters_all.txt | tr -s '[:space:]' ' ' | sed -E 's/^ //; s/ $//'
+`````
